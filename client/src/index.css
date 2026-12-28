@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-ivory: #faf6f0;
+  --color-sand: #f2ebe0;
+  --color-terracotta: #a9472b;
+  --color-terracotta-dark: #87361f;
+  --color-forest: #1e3a2f;
+  --color-forest-light: #2b5041;
+  --color-brass: #b88a44;
+  --color-ink: #1f1a17;
+  --color-muted: #6e635b;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-ivory);
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2ebe0;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7b8a8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a9472b;
+}
+
+/* Leaflet map polish */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #efe7db !important;
+}
+.bankura-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #1f1a17;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(31, 26, 23, 0.25);
+  border: 1.5px solid #faf6f0;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.bankura-pin:hover,
+.bankura-pin-active {
+  background: #a9472b;
+  transform: scale(1.08);
+}
+
+/* Subtle architectural terracotta motif background */
+.terracotta-pattern {
+  background-image: radial-gradient(rgba(169, 71, 43, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Print receipt support */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}
